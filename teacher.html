@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Учитель · Природные зоны</title><link rel="stylesheet" href="style.css">
+<style>h2{margin:28px 0 12px}label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--green)}</style></head><body><div class="wrap">
+<a class="btn" href="index.html">🏠 Главная</a> <a class="btn green" href="board.html" target="_blank">🖥️ Доска</a> <a class="btn" href="KSP-9-klass.docx" download>📄 КСП (Word)</a>
+<h2>Оценивание по дескрипторам</h2><p>Баллы сразу появляются на доске, если она открыта в этом же браузере.</p><div id="tabs" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"></div><div class="grid" id="tasks"></div>
+<div class="card" style="margin-top:16px"><b id="sum" style="font-size:24px"></b> <button class="btn" id="rst" style="float:right">Очистить все баллы</button></div>
+<h2>План урока · 45 минут</h2><div class="card" style="overflow-x:auto"><table><tr><th>Экран</th><th>Мин.</th><th>Учитель</th><th>Ученики</th></tr>
+<tr><td>1 Приветствие</td><td>2</td><td>Настрой, цель и критерии</td><td>Выбирают настроение</td></tr><tr><td>2 Рюкзак</td><td>5</td><td>Проблемный вопрос, группы</td><td>Прогнозируют</td></tr><tr><td>3 Паспорт зоны</td><td>7</td><td>Организует джигсо по карте</td><td>Заполняют паспорт, объясняют</td></tr><tr><td>4 Детектив данных</td><td>6</td><td>Задаёт вопросы по таблице</td><td>Определяют и доказывают</td></tr><tr><td>5 Выбор фермера</td><td>7</td><td>Консультирует</td><td>Составляют и защищают план</td></tr><tr><td>6 Подъём в горы</td><td>7</td><td>Показывает тренажёр после расчёта</td><td>Считают, дают советы</td></tr><tr><td>7 Движение</td><td>1</td><td>Называет слова</td><td>Двигаются</td></tr><tr><td>8 Закрепление</td><td>3</td><td>Вопрос на сравнение, тест</td><td>Обсуждают, отвечают</td></tr><tr><td>9 Итог</td><td>7</td><td>Обратная связь, домашнее задание</td><td>Рефлексия</td></tr></table></div>
+<h2>Ключи</h2><div class="card" id="keys"></div></div>
+<script src="data.js"></script><script>
+let g=0,sc=getSc();
+function draw(){$('#tabs').innerHTML='';GROUPS.forEach((x,i)=>{const b=document.createElement('button');b.className='btn'+(i===g?' gold':'');b.textContent=`${x.i} ${x.n}: ${total(sc,i)}`;b.onclick=()=>{g=i;draw()};$('#tabs').append(b)});
+$('#tasks').innerHTML='';TASKS.forEach((t,k)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${k+1}. ${t.t}</h3>`;t.d.forEach((x,j)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!sc[g][k][j];c.onchange=()=>{sc[g][k][j]=c.checked?1:0;store.set('sc',sc);draw()};l.append(c,x+' – 1 б.');d.append(l)});$('#tasks').append(d)});
+$('#sum').textContent=`${GROUPS[g].n}: ${total(sc,g)} из 10`}
+$('#rst').onclick=()=>{if(confirm('Очистить баллы всех групп?')){sc=GROUPS.map(()=>TASKS.map(()=>[0,0]));store.set('sc',sc);draw()}};
+$('#keys').innerHTML=TASKS.map((t,i)=>`<p><b>${i+1}. ${t.t}.</b> ${t.key}</p>`).join('');draw();
+</script></body></html>
