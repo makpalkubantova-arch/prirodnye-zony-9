@@ -1,17 +1,17 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Природные зоны Казахстана · 9 класс</title><link rel="stylesheet" href="style.css">
-<style>.hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:16px 0;font-weight:900}h1 span{color:#1d8a6b}
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ph div{aspect-ratio:4/3;border-radius:16px;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.14);background:#cdd8c8 center/cover;position:relative}.ph div:nth-child(odd){transform:rotate(-2deg)}.ph div:nth-child(even){transform:rotate(2deg)}
-.ph b{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:8px;padding:2px 10px;font-size:13px}
-.door{text-decoration:none;color:inherit;transition:.2s}.door:hover{transform:translateY(-5px);border-color:var(--gold)}.door i{font-style:normal;font-size:38px}.door h3{margin:6px 0}.door:first-child{background:var(--green);color:#fff}
+<style>.hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:16px 0;font-weight:900}h1 span{color:var(--gold)}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ph div{aspect-ratio:4/3;border-radius:16px;border:2px solid rgba(255,255,255,.3);box-shadow:0 10px 24px rgba(0,0,0,.14);background:#123 center/cover;position:relative}.ph div:nth-child(odd){transform:rotate(-2deg)}.ph div:nth-child(even){transform:rotate(2deg)}
+.ph b{position:absolute;left:8px;bottom:8px;background:#fff;color:#10332c;border-radius:8px;padding:2px 10px;font-size:13px}
+.door{text-decoration:none;color:inherit;transition:.2s}.door:hover{transform:translateY(-5px);border-color:var(--gold)}.door i{font-style:normal;font-size:38px}.door h3{margin:6px 0}.door:first-child{background:linear-gradient(160deg,#ffd769,#e08a06);color:#2b1a00}.door:first-child p,.door:first-child h3{color:#2b1a00}
 .files{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}</style></head><body><div class="wrap">
 <div class="hero"><div><span class="chip">ГЕОГРАФИЯ · 9 КЛАСС · ЦЕЛЬ 9.3.4.1</span><h1>Природные зоны<br><span>и высотные пояса</span></h1><p style="font-size:19px;color:var(--mut)">Урок-экспедиция по Казахстану: с севера на юг и вверх, к ледникам. 45 минут, жизненные задачи на функциональную грамотность.</p></div><div class="ph" id="ph"></div></div>
 <div class="grid" style="margin-top:32px">
-<a class="card door" href="board.html"><i>🖥️</i><h3>Доска</h3><p>9 экранов урока: карта, задания, таймер, баллы групп.</p></a>
+<a class="card door" href="board.html"><i>🖥️</i><h3>Доска</h3><p>10 экранов: 3D-карта, игры, таймер, звёзды и баллы команд.</p></a>
 <a class="card door" href="teacher.html"><i>🧑‍🏫</i><h3>Учитель</h3><p>План урока, ключи, оценивание по дескрипторам.</p></a>
 <a class="card door" href="student.html"><i>📱</i><h3>Ученик</h3><p>Задания и тест с телефона.</p></a>
 <a class="card door" href="sheets.html"><i>🖨️</i><h3>Листы</h3><p>Раздаточный материал для печати, если нет телефонов.</p></a></div>
 <div class="card files"><b>📥 Материалы:</b><a class="btn" href="KSP-9-klass.docx" download>📄 КСП (Word)</a></div>
-<p style="margin-top:20px;font-size:13px;color:var(--mut)">Иллюстрации созданы искусственным интеллектом (Google Gemini). Карта: Natural Earth.</p></div>
+<p style="margin-top:20px;font-size:13px;color:var(--mut)">Иллюстрации созданы искусственным интеллектом (Google Gemini). Карта: Natural Earth, рельеф: NOAA ETOPO1. 3D: three.js.</p></div>
 <script src="data.js"></script><script>
 [['forest','Лесостепь'],['steppe','Степь'],['desert','Пустыня'],['mount','Горы']].forEach(([k,n])=>{const d=document.createElement('div');d.style.backgroundImage=`url("${U(PH[k],600)}")`;d.innerHTML=`<b>${n}</b>`;$('#ph').append(d)});
 </script></body></html>

@@ -1,31 +1,7 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Доска · Природные зоны</title><link rel="stylesheet" href="style.css">
-<style>
-html,body{height:100%;overflow:hidden;background:#0d2b25}
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:var(--bg);transform-origin:0 0;display:grid;grid-template-rows:92px 70px 1fr 72px;gap:12px;padding:14px;font-size:21px}
-header,.method,footer{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:0 18px;border:1px solid var(--line)}
-header .num{width:56px;height:56px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:28px}
-header h1{font-size:30px;line-height:1.1}header small{display:block;color:var(--mut);font-size:15px}
-.teams{margin-left:auto;display:flex;gap:8px}.teams span{color:#fff;border-radius:12px;padding:8px 14px;font-weight:800}
-#clock{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;min-width:128px;text-align:right}
-.method b.tag{background:var(--green);color:#fff;border-radius:8px;padding:4px 10px;font-size:15px}.method strong{font-size:24px;color:#c4700a}.method em{margin-left:auto;font-style:normal;font-weight:600;color:var(--mut)}
-main{display:grid;grid-template-columns:300px 1fr;gap:12px;min-height:0}
-aside{background:var(--green);color:#fff;border-radius:20px;padding:20px}aside h3{color:#ffd36b;font-size:18px;margin-bottom:14px}aside ol{list-style:none;counter-reset:s}aside li{counter-increment:s;display:flex;gap:12px;margin-bottom:14px;font-weight:600}aside li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#222;display:grid;place-items:center;font-weight:900}
-#scr{background:#fff;border-radius:20px;border:1px solid var(--line);padding:22px;overflow:auto;min-height:0}
-#scr h2{font-size:34px;margin-bottom:12px;line-height:1.15}
-.full{margin:-22px;height:calc(100% + 44px);background:#355b4f center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:48px;position:relative}
-.full:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(5,25,20,.88))}.full>*{position:relative}.full h2{font-size:62px!important;max-width:900px}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
-.mapbox{display:grid;grid-template-columns:1fr 340px;gap:16px}.mapbox svg{width:100%;height:auto;border-radius:16px;display:block}
-.band{cursor:pointer;opacity:.5;transition:.25s}.band:hover,.band.on{opacity:.88}
-.pic{height:170px;border-radius:14px;background:#cdd8c8 center/cover;margin-bottom:10px}#zi{font-size:18px}#zi p{margin-top:6px}
-.zbtn{font-size:17px;padding:4px 10px;min-height:44px}.zbtn.on{color:#fff}
-.big{font-size:44px;white-space:nowrap;font-weight:900;color:var(--green)}
-input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
-footer button.s{height:48px;flex:1;border:0;border-radius:12px;background:#f1ede2;cursor:pointer;font-size:22px}footer button.s.on{background:var(--gold)}
-.mood{font-size:24px;padding:18px}.mood b{display:block;font-size:30px}
-</style></head><body>
-<div id="stage"><header><div class="num" id="num"></div><div><h1 id="ttl"></h1><small>География · 9 класс</small></div><div class="teams" id="teams"></div><div id="clock"></div><button class="btn" id="go" aria-label="Старт или пауза">▶</button><button class="btn" id="re" aria-label="Сброс таймера">↺</button></header>
-<div class="method"><b class="tag">МЕТОД</b><strong id="mn"></strong><span id="md"></span><em id="mw"></em></div>
-<main><aside><h3>КАК ВЫПОЛНЯЕМ?</h3><ol id="how"></ol></aside><section id="scr"></section></main>
-<footer><a class="btn" href="index.html">🏠</a><button class="btn" id="prev">◀</button><span id="dock" style="display:contents"></span><button class="btn green" id="next">▶</button><a class="btn" href="teacher.html" target="_blank">📋</a><button class="btn" id="fs">⛶</button></footer></div>
-<script src="data.js"></script><script src="mapdata.js"></script><script src="board.js"></script></body></html>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Экспедиция · Природные зоны Казахстана</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="board.css"></head><body>
+<div id="stage"><div id="bg"></div><section id="scr"></section>
+<header><div class="num" id="num"></div><div><h1 id="ttl"></h1><small id="mn"></small></div><div id="teams"></div><button id="clock" class="btn" aria-label="Старт или пауза таймера"></button><button class="btn" id="re" aria-label="Сброс таймера">↺</button><button class="btn" id="help" aria-label="Как выполняем">❔</button></header>
+<aside id="howbox" hidden><h3>КАК ВЫПОЛНЯЕМ?</h3><ol id="how"></ol></aside>
+<footer><a class="btn" href="index.html" aria-label="Главная">🏠</a><button class="btn" id="prev" aria-label="Назад">◀</button><nav id="dock"></nav><button class="btn gold" id="next">Дальше ▶</button><button class="btn" id="snd" aria-label="Звук">🔊</button><a class="btn" href="teacher.html" target="_blank" aria-label="Учитель">📋</a><button class="btn" id="fs" aria-label="Во весь экран">⛶</button></footer>
+<canvas id="fx" width="1600" height="900"></canvas></div>
+<script src="data.js"></script><script src="mapdata.js"></script><script src="vendor/three.min.js"></script><script src="terrain.js"></script><script src="zone3d.js"></script><script src="board.js"></script></body></html>
