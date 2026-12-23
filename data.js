@@ -1,5 +1,5 @@
-const U=(id,w)=>`https://images.unsplash.com/${id}?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&fit=crop&w=${w||1200}`;
-const PH={hero:'photo-1672080308951-01fb61bbda5a',forest:'photo-1778609792792-e5785c1dc9ee',steppe:'photo-1564751701840-12b8bce08df4',semi:'photo-1562595706-61433957484a',desert:'photo-1752419258049-4b06ee325144'};
+const U=k=>`img/${k}.jpg`;
+const PH={hero:'hero',mount:'mount',forest:'forest',steppe:'steppe',semi:'semi',desert:'desert'};
 const LESSON={topic:'Природные зоны и высотные пояса Казахстана',grade:'9 класс',code:'9.3.4.1',
  goal:'Проводить сравнительный анализ природных зон и высотных поясов Казахстана',
  criteria:['Показывает природные зоны и высотные пояса','Сравнивает их по климату, почвам, растениям и животным','Решает жизненную задачу и доказывает решение данными']};
