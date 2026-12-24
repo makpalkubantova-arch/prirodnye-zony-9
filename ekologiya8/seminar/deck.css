@@ -73,3 +73,4 @@ table{border:2px solid #0D2A2B;box-shadow:7px 7px 0 #34BFA8;background:#FDFCF9}t
 .dark .eye{color:#34BFA8}.dark .card{background:#0F3534;border-color:#34BFA8;box-shadow:7px 7px 0 #F5B83D;color:#F4F1EA}.dark .card.sd{box-shadow:7px 7px 0 #34BFA8}
 .dark .no{color:#34BFA8}.dark .sd .no{color:#F5B83D}.dark .foot b{color:#F5B83D}.dark .btn{background:#F5B83D;color:#0D2A2B;box-shadow:none}
 .dark .shot{border-color:#34BFA8}
+.s:not(.dark):not(.full) .foot span,.s:not(.dark):not(.full) .foot b{background:#F4F1EAe6;border-radius:6px;padding:4px 10px}
