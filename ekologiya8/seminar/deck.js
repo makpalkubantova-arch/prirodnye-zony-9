@@ -8,3 +8,6 @@ document.querySelectorAll('.fill').forEach(f=>{const k='sem_'+f.dataset.k;try{f.
 const fit=()=>{$('st').style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)}) translate(-50%,-50%)`};addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
 
 
+
+
+
