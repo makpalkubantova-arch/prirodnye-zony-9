@@ -25,3 +25,16 @@ td{padding:23px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:t
 #bar{position:fixed;right:14px;top:10px;display:flex;gap:6px;opacity:.25;transition:.2s;z-index:5}#bar:hover,#bar:focus-within{opacity:1}
 #bar button,#bar a{font:700 14px 'Golos Text',sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:4px;cursor:pointer;text-decoration:none}
 #note{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--ac);padding:18px 24px 60px;max-height:45vh;overflow:auto;z-index:4}#note p{font-size:18px;margin-bottom:8px}
+
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ill>:not(.bg):not(.fade):not(.ai):not(.sec):not(.src){position:relative}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#fdfefef2 0,#fdfefed9 36%,#fdfefe00 62%)}
+.half .bg{left:auto;width:52%}.half .fade{left:48%;width:52%;background:linear-gradient(90deg,#fdfefe,#fdfefe00 38%)}
+.half>h2,.half>.lead,.half>p{max-width:700px}.half table{width:700px}.half td:first-child{width:60px}
+.sec,.ai,.src{z-index:2}
+.ai{position:absolute;right:96px;bottom:70px;font-size:14px;color:#24434d;background:#ffffffc4;padding:3px 9px;border-radius:3px}
+.stack{display:block;margin-top:36px;width:680px}.stack .col{border-top:2px solid var(--line);padding:18px 0;display:grid;grid-template-columns:110px 1fr;column-gap:12px}.stack .col>*{grid-column:2}.stack .col .n{grid-column:1;grid-row:1/span 3;font-size:52px}.stack .col h3{margin-bottom:4px;font-size:30px}.stack .col p{font-size:24px}
+.stack .col:not(:has(.n)){grid-template-columns:1fr}.stack .col:not(:has(.n))>*{grid-column:1}
+.band{position:absolute;left:96px;right:96px;bottom:92px;border-radius:6px;overflow:hidden}.band img{width:100%;height:100%;object-fit:cover}.band span{position:absolute;right:10px;bottom:8px;font-size:14px;background:#ffffffc4;padding:3px 9px;border-radius:3px}
+.half table{width:630px}.half td{font-size:26px}.stack{margin-top:24px}.stack .col{padding:13px 0}
+.half>.lead{max-width:640px}
