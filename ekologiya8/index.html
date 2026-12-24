@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Аралды құтқар · ойын</title><link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh;font-size:17px}main{max-width:620px;margin:auto;padding:10px 12px 30px}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;margin-bottom:8px}#hud .p{flex:1;height:10px;border-radius:6px;background:#dcebef;overflow:hidden}#hud .p i{display:block;height:100%;background:linear-gradient(90deg,var(--aq),var(--gold));transition:width .5s}
+#sea{height:250px}#sea.small{height:190px}
+.card{padding:18px;margin-top:12px}h1{font-size:40px;line-height:1.05;margin:10px 0}h1 em{font-style:normal;color:var(--gold)}h2{font-size:23px;margin-bottom:8px}.mut{color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;min-height:52px}.ok{background:#c9f3df!important;border-color:#18a870!important;opacity:1!important}.no{background:#ffd9d0!important;border-color:#e5603f!important;opacity:1!important}
+.big{width:100%;margin-top:14px;min-height:56px;font-size:19px}.fb{margin-top:12px;padding:12px;border-radius:14px;background:#eef8fa}
+.years{display:flex;gap:6px;margin-top:8px}.years button{flex:1;padding:8px}
+.bars{display:flex;gap:36px;justify-content:center;align-items:flex-end;height:130px;text-align:center;font-weight:800}.bars i{display:block;width:64px;margin:4px auto;border-radius:8px 8px 0 0;background:linear-gradient(var(--aq),#0e7a8a);animation:grow 1s both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.slot{min-height:46px;border:2px dashed var(--line);border-radius:14px;margin-top:8px;display:flex;align-items:center;padding:6px 12px;gap:10px}.slot.f{border-style:solid;border-color:var(--aq)}
+.sw{height:210px;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:700;touch-action:none;cursor:grab;background:linear-gradient(160deg,#fdf6e3,#e9d8ae);color:#12313a;border-radius:24px;padding:20px;margin-top:12px;transition:transform .3s,opacity .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two .btn{min-height:58px;font-size:19px}
+.seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{flex:1;padding:8px 4px;font-size:14px;min-height:52px}
+.meter{margin-top:8px}.meter div{height:16px;border-radius:9px;background:#dcebef;position:relative;overflow:hidden}.meter i{position:absolute;left:0;top:0;bottom:0;transition:width .5s}.meter s{position:absolute;top:0;bottom:0;width:3px;background:#0f313c}
+#dune{position:relative;height:340px;border-radius:24px;margin-top:12px;overflow:hidden;background:radial-gradient(400px 140px at 20% 30%,#f0d29a,transparent),radial-gradient(500px 160px at 80% 75%,#e9c485,transparent),linear-gradient(#d9ae6a,#b98744);touch-action:manipulation;user-select:none}
+#dune button{position:absolute;width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(#fff,rgba(255,255,255,.25) 65%,transparent);font-size:30px;animation:pop .4s}#dune span{position:absolute;font-size:34px;animation:pop .4s;pointer-events:none}
+.stars{font-size:46px;letter-spacing:6px}.rank{font-size:24px;font-weight:800;color:var(--gold)}
+</style></head><body><main><div id="hud"><span id="step">Арал</span><div class="p"><i id="bar" style="width:0"></i></div><span id="sc">0 / 10</span><button class="btn" id="snd" style="padding:4px 10px" aria-label="Дыбыс">🔊</button></div>
+<div id="sea" class="view3d"></div><section id="app"></section></main><canvas id="fx"></canvas>
+<script src="../vendor/three.min.js"></script><script src="aral3d.js"></script><script src="fx.js"></script><script src="game.js"></script></body></html>
