@@ -16,6 +16,7 @@ const css=document.createElement('style');css.textContent=`
 document.head.append(css);
 st.insertAdjacentHTML('afterbegin',`<div id="sea"><div id="sand"></div><div id="water"></div><svg id="boat" viewBox="0 0 150 120" aria-hidden="true"><path d="M8 78H142L120 108H34Z" fill="#8a4b2a" stroke="#0D2A2B" stroke-width="4"/><path d="M74 8V76" stroke="#0D2A2B" stroke-width="5"/><path d="M80 14L126 70H80Z" fill="#F5B83D" stroke="#0D2A2B" stroke-width="3"/><path d="M68 24L34 70H68Z" fill="#fff" stroke="#0D2A2B" stroke-width="3"/></svg></div><div id="lvl"></div>`);
 let prev=null;const marks=[[10,'Алғашқы өзен Аралға жетті!'],[20,'Балық қайта келді! 🐟'],[30,'Кеме қозғалды! ⛵'],[36,'Теңіз қайтты! Білім жеңді 🌊']];
+window.seaBoom=t=>{const p=document.createElement('div');p.className='pop';p.textContent=t;st.append(p);setTimeout(()=>p.remove(),2900)};
 window.seaSet=n=>{const k=Math.min(1,n/MAX),h=Math.round(k*250),w=document.getElementById('water'),b=document.getElementById('boat');w.style.height=h+'px';const fl=h>80;b.style.bottom=(fl?h-28:74)+'px';b.classList.toggle('fl',fl);b.style.transform=fl?'':'rotate(-13deg)';
 document.getElementById('lvl').textContent=`🌊 Арал: ${Math.round(k*100)}% толды`;
 if(prev!==null&&n>prev){for(let i=0;i<7;i++){const d=document.createElement('span');d.className='drop';d.textContent='💧';d.style.cssText=`left:${200+Math.random()*1200}px;top:${90+Math.random()*120}px;animation-delay:${i*.08}s`;st.append(d);setTimeout(()=>d.remove(),2200)}
