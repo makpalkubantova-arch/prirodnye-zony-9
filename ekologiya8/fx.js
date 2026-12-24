@@ -1,5 +1,0 @@
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let muted=false,ac;
-function beep(seq){if(muted)return;try{ac=ac||new AudioContext();seq.forEach(([f,t,d=.14])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)})}catch(e){}}
-const good=()=>beep([[523,0],[659,.09],[784,.18,.28]]),bad=()=>beep([[220,0,.2],[150,.14,.3]]),click=()=>beep([[660,0,.06]]);
-function party(){const cv=$('#fx');cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*18,vy:-Math.random()*17-4,c:['#ffc247','#3fe0c8','#ff7a5c','#6ec3ff','#fff'][Math.random()*5|0]}));let n=0;(function f(){c.clearRect(0,0,cv.width,cv.height);if(n++>95)return;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.55;c.fillStyle=p.c;c.fillRect(p.x,p.y,8,12)});requestAnimationFrame(f)})()}
