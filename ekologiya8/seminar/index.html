@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Семинар: функционалдық сауаттылық</title>
+<style>
+:root{--n:#0a2342;--g:#e9c46a;--t:#1d6f8f;--gr:#1e7f4f;--r:#b23a2e;--s:#c9853f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--n);color:#12233a}
+.sl{position:fixed;inset:0;bottom:54px;display:none;overflow-y:auto;background:center bottom/cover;padding:3.5vh 5vw 24px}
+.sl.on{display:block;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateX(50px)}}
+.sl.on .a{animation:up .6s both;animation-delay:calc(var(--i)*.12s)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.night{background-image:url(img/night.jpg);color:#fff}.dawn{background-image:url(img/dawn.jpg)}.sea{background-image:url(img/sea.jpg)}.sunset{background-image:url(img/sunset.jpg);color:#fff;background-position:center}
+.w{max-width:1150px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,62px);line-height:1.1;text-shadow:0 2px 14px #0006}
+h2{font-size:clamp(26px,3.3vw,44px);margin-bottom:6px}
+.sub{font-size:clamp(16px,1.6vw,22px);margin-bottom:2.5vh;font-weight:600}
+.night .sub{color:var(--g)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:16px}
+.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.c{background:#fffffff2;color:#12233a;border-radius:18px;padding:18px 20px;box-shadow:0 8px 26px #0004;font-size:clamp(17px,1.8vw,27px);line-height:1.4}
+.c h3{color:var(--t);font-size:1.12em;margin-bottom:8px}.c.dk{background:var(--n);color:#fff}.c.dk h3{color:var(--g)}
+.big{font-size:clamp(46px,6vw,84px);font-weight:800;color:var(--t);text-align:center}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--g);color:var(--n);cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-3px)}button.alt{background:var(--t);color:#fff}
+textarea,input{font:inherit;width:100%;border:2px solid #b9cbd8;border-radius:12px;padding:10px 12px;background:#fff;color:#12233a;margin:6px 0}
+textarea:focus,input:focus{outline:3px solid var(--g)}
+.hide{display:none}.show{display:block;animation:up .5s both;margin-top:12px;border-left:6px solid var(--gr);background:#e9f5ee;border-radius:10px;padding:12px}
+.split{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:24px}
+.split>img{width:100%;height:calc(100vh - 130px);object-fit:cover;border-radius:20px;box-shadow:0 10px 30px #0005}
+.chest{font-size:clamp(46px,6vw,80px);padding:26px 0;color:#fff;border:3px solid var(--g);border-radius:20px}
+.five{grid-template-columns:repeat(5,1fr)}@media(max-width:760px){.five{grid-template-columns:1fr 1fr}.chest{padding:12px 0}}
+.chest small{display:block;font-size:20px}.chest.done{opacity:.55}
+.dana{float:right;height:min(48vh,380px);margin-left:14px;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}
+.ok{background:var(--gr)!important;color:#fff!important}.no{background:var(--r)!important;color:#fff!important}
+.tm{font-size:clamp(44px,6vw,80px);font-weight:800;color:var(--n);min-width:200px}
+.bar{height:16px;border-radius:9px;background:#d6e4ee;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--t)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.stars{font-size:26px;color:#d4a017;min-height:80px;word-break:break-all;margin-top:8px}
+ul{list-style:none}.list li{background:#eef5f9;border-radius:10px;padding:10px 14px;margin-top:8px;animation:up .4s both;white-space:pre-wrap}
+nav{position:fixed;left:0;right:0;bottom:0;height:54px;background:var(--n);display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff}
+nav button{padding:8px 18px}#pr{flex:1;height:6px;background:#ffffff33;border-radius:4px}#pr i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width .4s}
+a{color:var(--t);word-break:break-all}
+.four{grid-template-columns:repeat(4,1fr);gap:12px}.four .c{padding:12px;font-size:16px}.four textarea{font-size:15px}.tbar{padding:8px 18px;margin-bottom:12px}.tbar .row{margin:0}.tbar .tm{font-size:46px;min-width:130px}.tbar .bar{margin:4px 0 0;height:8px}
+@media(max-width:1000px){.four{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.four{grid-template-columns:1fr}.split{grid-template-columns:1fr}.split>img{height:200px}.two{grid-template-columns:1fr}.dana{display:none}}
+@media print{.sl{display:block;position:static;page-break-after:always}nav{display:none}html,body{overflow:visible;height:auto}}
+</style></head><body>
+<div id="deck"></div>
+<nav><button id="pv">◀</button><button id="nx">▶</button><div id="pr"><i></i></div><span id="num"></span><button id="fs">⛶</button></nav>
+<script src="app.js"></script></body></html>
