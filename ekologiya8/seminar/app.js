@@ -13,7 +13,12 @@ const add=(bg,part,title,todo,body,say)=>S.push({bg,part,title,todo,body,say});
 const art=(img,inner)=>`<div class="art"><div>${inner}</div><img class="pic" src="img/${img}.webp" alt=""></div>`;
 const vid=(n,q)=>`<div class="vwrap a"><video controls playsinline preload="metadata" poster="video/${n}.jpg" src="video/${n}.mp4"></video></div><p class="pill">${q}</p>`;
 const starbar=()=>`<div class="starbar a">${GROUPS.map((n,g)=>`<button class="g${g}" data-score="${g}">«${n}» +★ <b class="st${g}">${D['s'+g]||0}</b></button>`).join('')}<button class="minus" data-undo>↶ Болдырмау</button></div>`;
-const divider=(n,img,title,todo,say)=>add('dawn',n,title,'',art(img,`<div class="num a">${n}</div><p class="quote a">${todo}</p><p class="a"><button data-go="next">Бастаймыз ▶</button></p>`),say);
+const PLAN=[0,
+['Екі сұрақты салыстырамыз.','Қайсысы оқушыны ойландыратынын айтасыздар.','Функционалдық тапсырманы ажырата аласыздар.'],
+['Арал бойынша құрастырған тапсырмаларымызды көрсетеміз.','Тыңдап, өз сыныбыңызға лайықтап ойлайсыздар.','Жеңілден күрделіге апаратын үш саты.'],
+['5 дайын тапсырма, әрқайсысының кері байланысы және сайыстар.','Топ болып жауап беріп, жұлдыз жинайсыздар.','Ертең қолданатын тапсырмалар мен тәсілдер.'],
+['Тапсырма құрастырудың 4 қадамын көрсетеміз.','Топ болып бір тапсырма жазып, қорғайсыздар.','Өз тапсырмаңыз және қазылардың бағасы.']];
+const divider=(n,img,title,todo,say)=>add('dawn',n,title,'',art(img,`<div class="num a">${n}</div><p class="quote a">${todo}</p>${['👀 Не көреміз?','🙋 Сіздер не істейсіздер?','🎁 Не аласыздар?'].map((h,i)=>`<p class="plan a"><b>${h}</b> ${PLAN[n][i]}</p>`).join('')}<p class="a"><button data-go="next">Бастаймыз ▶</button></p>`),say);
 const reveal=(id,q,ans)=>card('',`<div class="row"><span class="q">${q}</span><button data-show="${id}">Жауабы</button></div><div class="hide" id="${id}">${ans}</div>`);
 
 add('sunset',0,'Функционалдық сауаттылық – білім сапасының негізі','',
@@ -62,7 +67,13 @@ add('dawn',3,'Біздің дайын тапсырмаларымыз','Арал 
 grid(OUR.map((t,i)=>card(`${i+1}. «${t[0]}»`,`<img class="mini" src="img/${t[1]}" alt="">${t[4]}`)),'five')+'<p class="a"><a class="btn" href="posters.pdf" target="_blank">🖨 Постер-парақтарды ашу (PDF)</a></p>',
 'Біз алдымен өзіміз құрастырған бес тапсырманы ұсынамыз. Бәрінің тақырыбы бір – Арал, бірақ дағдысы әртүрлі: картограф картаны салыстырады, су есепшісі санмен дәлелдейді, журналист фактіні тексереді, диқан кеңесшісі есептеп кеңес береді, ал әкім шешім қабылдайды. Әр тапсырманың дескрипторы мен кері байланыс тәсілі бар. Парақтарды басып шығарып, сабақта бірден қолдануға болады.');
 const hint='<p class="pill">👆 Басып көріңіз</p>';
-const fbs=(name,todo,body,say)=>add('dawn',3,`Кері байланыс: «${name}»`,todo,body,say);
+const HOW={
+'Пікір-пин':['Жауапты экранға не параққа шығарамын','Дұрыс жер мен толықтыратын жерге белгі қоямын','Оқушы белгіні оқып, жауабын толықтырады'],
+'Су деңгейі':['Үш деңгейді тақтаға сызамын','Оқушы өз деңгейін белгілейді','Келесі қадамды орындап, бір деңгей көтеріледі'],
+'ЖИ-редактор':['Ішінде қатесі бар мәтін дайындаймын','Оқушылар жұппен қатесін табады','Дереккөзбен тексеріп, түзетеді'],
+'Клиенттің сұрағы':['Бір оқушы кеңес береді','Екіншісі кейіпкер болып қиын сұрақ қояды','Кеңесші жауабын толықтырады'],
+'Дауыс – дәлел – қайта дауыс':['Бәрі өз бетінше дауыс береді','Жұппен дәлел айтады','Қайта дауыс беріп, неге өзгергенін түсіндіреді']};
+const fbs=(name,todo,body,say)=>add('dawn',3,`Кері байланыс: «${name}»`,todo,`<div class="how a"><b>Сабақта қалай:</b>${HOW[name].map((x,i)=>`<span><em>${i+1}</em>${x}</span>`).join('')}</div>`+body,say);
 const pin=(n,part,id)=>`<mark>${part}</mark><button class="pin" data-show="${id}">📍${n}</button>`;
 const tap=(part,id)=>`<button class="err" data-show="${id}">${part}</button>`;
 const note=(id,t)=>`<div class="hide" id="${id}"><p class="note">${t}</p></div>`;
