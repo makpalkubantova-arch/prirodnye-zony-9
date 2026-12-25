@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>Тапсырма парақтары: Арал</title><style>
+@font-face{font-family:Lora;src:url(fonts/lora.woff2) format('woff2')}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-400.woff2) format('woff2');unicode-range:U+0400-045F,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-ext-400.woff2) format('woff2');unicode-range:U+0460-052F}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Arial,sans-serif;color:#1b2e4b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p{width:210mm;height:296mm;padding:11mm 13mm;background:#fbf6ea;page-break-after:always;overflow:hidden;display:flex;flex-direction:column;gap:3.5mm}
+h1{font:700 27pt Lora,serif}.k{display:inline-block;background:#f2c14e;border-radius:20px;padding:1.5mm 5mm;font-weight:700;font-size:11pt;align-self:flex-start}
+img{width:100%;height:56mm;object-fit:cover;border-radius:8mm;border:2mm solid #fff}
+.b{background:#fff;border-radius:5mm;border-top:2.5mm solid #1b7a8c;padding:3mm 5mm;font-size:13pt;line-height:1.4}
+.b h2{font:700 13pt Lora,serif;color:#1b7a8c;margin-bottom:1mm}.b:nth-of-type(2n){border-top-color:#c9853f}
+.line{border-bottom:1.2pt dashed #b7a57c;height:9mm}.g{flex:1}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:11pt}td,th{border:1pt solid #cbb98e;padding:3mm;text-align:left}
+</style></head><body><script src="tasks.js"></script><script src="net.js"></script><script>
+const L=n=>'<div class="line"></div>'.repeat(n);
+let h=OUR.map((t,i)=>`<section class="p"><span class="k">Арал теңізі · ${i+1}-тапсырма</span><h1>«${t[0]}»</h1><img src="img/${t[1]}" alt="">
+${[['Жағдай',t[2]],['Дерек',t[3]],['Тапсырма',t[4]],['Дескриптор (2 ұпай)',t[5]],['Кері байланыс',t[6]]].map(x=>`<div class="b"><h2>${x[0]}</h2>${x[1]}</div>`).join('')}<div class="b g"><h2>Жауабым</h2>${L(3)}</div></section>`).join('');
+h+=`<section class="p"><span class="k">Топтық постер · A3-ке ұлғайтып басуға болады</span><h1>Біздің тапсырмамыз: «__________»</h1><p>Топ: ______________ &nbsp; Пән, сынып: ______________</p>
+${['1. Жағдай','2. Дерек','3. Оқушыға сұрақ','4. Дескриптор (2 тармақ)','5. Кері байланыс тәсілі'].map(x=>`<div class="b g"><h2>${x}</h2>${L(2)}</div>`).join('')}</section>`;
+h+=`<section class="p"><span class="k">Әділ қазылар парағы</span><h1>Бағалау парағы</h1><p>Қазы № ____ &nbsp; Әр өлшем 0–2 ұпай, жиыны 10.</p><table><tr><th>Өлшем</th>${GROUPS.map(g=>`<th>${g}</th>`).join('')}</tr>${CRIT.map(c=>`<tr><td>${c}</td>${'<td></td>'.repeat(4)}</tr>`).join('')}<tr><th>Жиыны</th>${'<td></td>'.repeat(4)}</tr></table>
+<h1 style="margin-top:8mm;font-size:18pt">Топтарға кері байланыс</h1>${GROUPS.map(g=>`<div class="b"><h2>«${g}»: ұнағаны және бір ұсыныс</h2>${L(1)}</div>`).join('')}</section>`;
+document.body.insertAdjacentHTML('beforeend',h);
+</script></body></html>

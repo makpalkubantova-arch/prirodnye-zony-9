@@ -1,8 +1,8 @@
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#0a2342;color:#12233a;padding:14px}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#1b2e4b;color:#12233a;padding:14px}
 .w{max-width:640px;margin:0 auto}h1{color:#fff;font-size:22px;margin:6px 0 12px}
 .c{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;line-height:1.45}
 .c h2{font-size:17px;margin:0 0 8px;color:#1d6f8f}
 textarea,select{width:100%;font:inherit;font-size:16px;border:2px solid #b9cbd8;border-radius:12px;padding:10px;margin:4px 0 10px}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;background:#e9c46a;color:#0a2342;cursor:pointer}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;background:#e9c46a;color:#1b2e4b;cursor:pointer}
 .full{width:100%}.sc{display:flex;gap:8px;margin:6px 0 12px}.sc button{flex:1;background:#e3edf3}.sc button.on{background:#1e7f4f;color:#fff}
 .msg{font-weight:700;margin-top:10px}pre{white-space:pre-wrap;font:inherit;margin:0 0 10px}
