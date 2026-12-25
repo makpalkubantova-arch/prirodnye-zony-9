@@ -18,7 +18,7 @@ let h=OUR.map((t,i)=>`<section class="p"><span class="k">Арал теңізі �
 ${[['Жағдай',t[2]],['Дерек',t[3]],['Тапсырма',t[4]],['Дескриптор (2 ұпай)',t[5]],['Кері байланыс',t[6]]].map(x=>`<div class="b"><h2>${x[0]}</h2>${x[1]}</div>`).join('')}<div class="b g"><h2>Жауабым</h2>${L(3)}</div></section>`).join('');
 h+=`<section class="p"><span class="k">Топтық постер · A3-ке ұлғайтып басуға болады</span><h1>Біздің тапсырмамыз: «__________»</h1><p>Топ: ______________ &nbsp; Пән, сынып: ______________</p>
 ${['1. Жағдай','2. Дерек','3. Оқушыға сұрақ','4. Дескриптор (2 тармақ)','5. Кері байланыс тәсілі'].map(x=>`<div class="b g"><h2>${x}</h2>${L(2)}</div>`).join('')}</section>`;
-h+=`<section class="p"><span class="k">Әділ қазылар парағы</span><h1>Бағалау парағы</h1><p>Қазы № ____ &nbsp; Әр өлшем 0–2 ұпай, жиыны 10.</p><table><tr><th>Өлшем</th>${GROUPS.map(g=>`<th>${g}</th>`).join('')}</tr>${CRIT.map(c=>`<tr><td>${c}</td>${'<td></td>'.repeat(4)}</tr>`).join('')}<tr><th>Жиыны</th>${'<td></td>'.repeat(4)}</tr></table>
+h+=`<section class="p"><span class="k">Әділ қазылар парағы</span><h1>Бағалау парағы</h1><p>Қазы № ____ &nbsp; Әр өлшем 0–2 ұпай, жиыны 10. <b>9–10 «Өте жақсы», 7–8 «Жақсы», 0–6 «Толықтыруға болады».</b></p><table><tr><th>Өлшем</th>${GROUPS.map(g=>`<th>${g}</th>`).join('')}</tr>${CRIT.map(c=>`<tr><td>${c}</td>${'<td></td>'.repeat(4)}</tr>`).join('')}<tr><th>Жиыны</th>${'<td></td>'.repeat(4)}</tr></table>
 <h1 style="margin-top:8mm;font-size:18pt">Топтарға кері байланыс</h1>${GROUPS.map(g=>`<div class="b"><h2>«${g}»: ұнағаны және бір ұсыныс</h2>${L(1)}</div>`).join('')}</section>`;
 document.body.insertAdjacentHTML('beforeend',h);
 </script></body></html>
