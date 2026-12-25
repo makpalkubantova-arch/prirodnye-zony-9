@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="m.css"><title>Әділ қазылар</title></head><body><div class="w"><h1>Әділ қазылар алқасы</h1>
+<div class="c"><h2>Сіз қай қазысыз?</h2><select id="j"><option value="1">1-қазы</option><option value="2">2-қазы</option><option value="3">3-қазы</option></select>Әр өлшем: 0 – жоқ, 1 – жартылай, 2 – толық. Жиыны 10 ұпай.<br><br><button id="r">Жұмыстарды жаңарту</button><div class="msg" id="m"></div></div><div id="l"></div></div>
+<script src="net.js"></script><script>
+const $=i=>document.getElementById(i),P={};let T={};
+try{$('j').value=localStorage.getItem('sem-jury')||'1'}catch(e){}
+$('j').onchange=()=>{try{localStorage.setItem('sem-jury',$('j').value)}catch(e){}};
+function draw(){$('l').innerHTML=GROUPS.map((n,g)=>{P[g]=P[g]||[null,null,null,null,null];return '<div class="c"><h2>«'+n+'» тобы</h2>'+(T[g]?'<pre>'+T[g].map((x,i)=>'<b>'+esc(FIELDS[i].split(' (')[0])+':</b> '+esc(x)).join('\n')+'</pre>':'<p><i>Жұмыс әлі келген жоқ.</i></p>')+CRIT.map((c,i)=>'<b>'+c+'</b><div class="sc">'+[0,1,2].map(v=>'<button data-g="'+g+'" data-c="'+i+'" data-v="'+v+'" class="'+(P[g][i]===v?'on':'')+'">'+v+'</button>').join('')+'</div>').join('')+'<button class="full" data-send="'+g+'">Бағаны жіберу</button><div class="msg" id="m'+g+'"></div></div>'}).join('')}
+async function ref(){try{T=(await load()).tasks;draw();$('m').textContent='Жаңартылды: '+Object.keys(T).length+' топ жұмыс жіберді.'}catch(e){$('m').textContent='❌ Байланыс жоқ.'}}
+$('r').onclick=ref;
+$('l').onclick=async e=>{const d=e.target.dataset;
+ if(d.v!==undefined){P[d.g][d.c]=+d.v;e.target.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target))}
+ else if(d.send!==undefined){const g=+d.send,m=$('m'+g);if(P[g].includes(null)){m.textContent='5 өлшемнің бәрін белгілеңіз.';return}
+  try{await send({t:'score',g,j:$('j').value,s:P[g]});m.textContent='✅ Жіберілді: '+P[g].reduce((a,b)=>a+b,0)+' ұпай'}catch(x){m.textContent='❌ Жіберілмеді, қайта басыңыз.'}}};
+draw();ref();
+</script></body></html>

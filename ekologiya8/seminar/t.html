@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="m.css"><title>Топтық тапсырма</title></head><body><div class="w"><h1>Топтық тапсырма: Арал теңізі</h1>
+<div class="c"><h2>Тапсырма</h2>Арал тақырыбынан <b>оқушыларға арналған</b> бір функционалдық тапсырма құрастырыңыздар. Бір топтан бір телефон жеткілікті.</div>
+<div class="c"><h2>Қолдануға болатын дерек</h2>1960 ж.: теңіз ауданы шамамен 68 мың км².<br>2005 ж.: Көкарал бөгеті салынды.<br>Солтүстік Арал суы: 2022 ж. – 18,9 млрд м³, 2026 ж. – 23,5 млрд м³.</div>
+<div class="c"><h2>Топты таңдаңыз</h2><select id="g"></select><div id="f"></div><button class="full" id="s">Жіберу</button> <div class="msg" id="m"></div></div>
+<div class="c"><h2>Семинарға кері байланыс</h2><textarea id="fb" rows="2" maxlength="380" placeholder="Пікіріңіз не сұрағыңыз (аты-жөнсіз)"></textarea><button class="full" id="sf">Пікірді жіберу</button><div class="msg" id="mf"></div></div></div>
+<script src="net.js"></script><script>
+const $=i=>document.getElementById(i),K='sem-draft';let D={};try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+$('g').innerHTML=GROUPS.map((n,i)=>'<option value="'+i+'">«'+n+'» тобы</option>').join('');
+$('f').innerHTML=FIELDS.map((f,i)=>'<label><b>'+f+'</b><textarea id="f'+i+'" rows="3" maxlength="380"></textarea></label>').join('');
+FIELDS.forEach((f,i)=>{const e=$('f'+i);e.value=D[i]||'';e.oninput=()=>{D[i]=e.value;try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}}});
+$('s').onclick=async()=>{const v=FIELDS.map((f,i)=>$('f'+i).value.trim());if(v.some(x=>!x)){$('m').textContent='Төрт торды да толтырыңыз.';return}
+ $('m').textContent='Жіберіліп жатыр…';try{await send({t:'task',g:+$('g').value,v});$('m').textContent='✅ Жіберілді! Экранға қараңыз.'}
+ catch(e){$('m').textContent='❌ Жіберілмеді. Интернетті тексеріп, қайта басыңыз. Мәтін телефонда сақталды.'}};
+$('sf').onclick=async()=>{const x=$('fb').value.trim();if(!x)return;try{await send({t:'fb',x});$('fb').value='';$('mf').textContent='✅ Рақмет!'}catch(e){$('mf').textContent='❌ Жіберілмеді, қайта басыңыз.'}};
+</script></body></html>
