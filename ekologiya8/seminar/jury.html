@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="m.css"><title>Әділ қазылар</title></head><body><div class="w"><h1>Әділ қазылар алқасы</h1>
 <div class="c"><h2>Сіз қай қазысыз?</h2><select id="j"><option value="1">1-қазы</option><option value="2">2-қазы</option><option value="3">3-қазы</option></select>Әр өлшем: 0 – жоқ, 1 – жартылай, 2 – толық. Жиыны 10 ұпай.<br>9–10 «Өте жақсы», 7–8 «Жақсы», 0–6 «Толықтыруға болады».<br><br><button id="r">Жұмыстарды жаңарту</button><div class="msg" id="m"></div></div><div id="l"></div></div>
-<script src="net.js?v=16"></script><script>
+<script src="net.js?v=18"></script><script>
 const $=i=>document.getElementById(i),P={};let T={};
 try{$('j').value=localStorage.getItem('sem-jury')||'1'}catch(e){}
 $('j').onchange=()=>{try{localStorage.setItem('sem-jury',$('j').value)}catch(e){}};
