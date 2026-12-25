@@ -65,8 +65,15 @@ nav button{padding:7px 16px;box-shadow:none}#pr{flex:1;height:6px;background:#ff
 @media print{.sl{display:block;position:static;page-break-after:always}nav{display:none}html,body{overflow:visible;height:auto}}
 .ans{font-style:italic;margin:2px 0}.fbk{margin:4px 0 0;color:#1d6b45}.desc{font-size:.85em}.c.good{border:2px solid #1d8a57}
 .split .c{padding-top:10px;padding-bottom:10px;margin-bottom:8px}
+.pin,.err{display:inline;padding:0 8px;font-size:.75em;margin:0 2px}.err{font-size:1em;background:#ffe3a3;border:2px dashed #c8552f}mark{background:#dff1ee;border-radius:6px}.big-ans{font-size:1.2em;line-height:1.7}.note{background:#e7f5ec;border-radius:12px;padding:8px 14px;margin:6px 0;animation:pop .4s}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.glass{position:relative;height:42vh;min-height:220px;border:4px solid #1b2e4b;border-top:0;border-radius:0 0 40px 40px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;text-align:center}.glass i,.sea i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#6fd0d6,#1d7f95);transition:height 1.2s}.glass i{height:88%;animation:rise 2s}@keyframes rise{from{height:0}}.glass span{position:relative;font-weight:700;background:#fffc;border-radius:10px;margin:0 8px}
+.chat p{max-width:75%;border-radius:18px;padding:12px 18px}.chat .me{background:#fff;border:2px solid #1d7f95}.chat .you{background:#ffedc2;margin-left:auto}
+.vb{display:flex;align-items:center;gap:8px;margin:4px 0}.vb span{width:11em}.vb i{display:block;height:16px;background:#1d7f95;border-radius:8px;transition:width 1s;max-width:55%}
+.sea{position:relative;height:24vh;border-radius:20px;overflow:hidden;background:#f1e3c4;margin-bottom:8px;display:flex;align-items:center;justify-content:center}.sea b{position:relative;font-size:1.5em;background:#fffd;border-radius:12px;padding:2px 14px}
+.note{font-size:1.15rem}.chat p{font-size:1.25rem}.chat .note{font-size:1.15rem}.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.duel .vb span{width:9em}.duel .vb i{max-width:40%}
+.sl p.note,.sl .note{font-size:1.2rem!important}
 </style></head><body>
 <div id="deck"></div>
 <div id="say" hidden><b>🎤 Баяндамашы не айтады</b><button id="sayx">✕</button><p id="sayt"></p></div>
 <nav><button id="pv">◀</button><button id="nx">▶</button><div id="pr"><i></i></div><span id="num"></span><button id="sayb">🎤 Мәтін</button><button id="fs">⛶</button></nav>
-<script src="tasks.js?v=13"></script><script src="net.js?v=13"></script><script src="app.js?v=13"></script></body></html>
+<script src="tasks.js?v=16"></script><script src="net.js?v=16"></script><script src="app.js?v=16"></script></body></html>
